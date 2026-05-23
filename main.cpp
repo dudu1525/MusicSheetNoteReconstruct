@@ -944,11 +944,20 @@ void exportNotesCSV()
 
 }
 //MAIN FUNCTIONS CALLED ----------------------------------------------------------------------------------------------------------------------################################MAIN
-int main() 
+int main(int argc, char** argv)
 {
 	cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_FATAL);
-
-	Mat_<uchar> img = imread("images/Star.png");
+	if (argc < 2) {
+		std::cerr << "Usage: app.exe <input_image> <output_json> [--show]" << std::endl;
+		return 1;
+	}
+	string input_path = argv[1];//"images/LondonBridge.png"
+	Mat_<uchar> img = imread(input_path);
+	if (img.empty()) {
+		std::cerr << " Could not read the image. Check the file path!" << std::endl;
+		std::cin.get(); 
+		return -1;
+	}
 	Mat_<uchar> transformed = img.clone(); //image binarized
 	/////////////////////////////////////////////////////////threshold in order to then binarize the image
 
