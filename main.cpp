@@ -434,8 +434,7 @@ void secondFilterOverStructures(Mat_<uchar>& img)
 	int nrNotes=0;
 	for (auto& s : components)
 	{
-		//cout << "aspect:" << (float)s->width / s->height << "Da";
-	//	cout << "black:" << s->blackPixels << " white:" << s->whitePixels <<" ratio:"<<(float)s->blackPixels/s->whitePixels <<endl;
+		
 		if (s->height >= 0.8 * STAFFSPACE && s->height <= 1.5 * STAFFSPACE)
 		{
 			s->type = FULL;

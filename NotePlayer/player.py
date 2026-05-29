@@ -84,9 +84,10 @@ def to_midi(notes_vector, pitch_map, duration_map):
 
 
 def main():
-    CPP_EXE = r"D:\an3\sem2\IP\project\NotesReconstruct\NotePlayer\CPP\NoteReconstruct.exe"
-    TARGET_IMAGE = r"D:\an3\sem2\IP\project\NotesReconstruct\NotePlayer\images\JoyOde2.png"
-    JSON_FILE = "notes.json"
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    CPP_EXE = os.path.join(BASE_DIR, "CPP", "NoteReconstruct.exe")
+    TARGET_IMAGE = os.path.join(BASE_DIR, "images", "JoyOde2.png")
+    JSON_FILE = os.path.join(BASE_DIR, "notes.json")
 
     success = run_cpp_app(CPP_EXE, TARGET_IMAGE, JSON_FILE, show_ui=False)
     
